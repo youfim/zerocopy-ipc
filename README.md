@@ -1,6 +1,16 @@
 # zerocopy-ipc
 
+![CI](https://img.shields.io/github/actions/workflow/status/youfim/zerocopy-ipc/ci.yml?style=flat-square&label=CI)
+![License](https://img.shields.io/github/license/youfim/zerocopy-ipc?style=flat-square)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square&logo=cplusplus)
+
 Ultra-low-latency, zero-copy inter-process communication (IPC) library bridging C++20 and Python (NumPy / PyTorch) over shared memory.
+
+| Metric | Result | Comparison |
+| :--- | :--- | :--- |
+| **1080p RGB (6.22 MB)** | **3,189.3 FPS (18.9 GB/s)** | **22.8x faster** than `multiprocessing.Queue` (139.7 FPS) |
+| **C++ RTT Latency (p50 / p99)** | **200 ns / 1.20 µs** | Adaptive spin + `WaitOnAddress` / `futex` |
+| **Small Payload (64 B)** | **1.67M+ msg/s** | Zero heap allocations on hot path |
 
 ```mermaid
 flowchart TD
