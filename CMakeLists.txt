@@ -74,8 +74,13 @@ if(BUILD_PYTHON_BINDINGS)
     # Output to the python package folder for in-tree execution
     set_target_properties(_core PROPERTIES
         LIBRARY_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/python/zero_copy_ipc"
+        LIBRARY_OUTPUT_DIRECTORY_RELEASE "${CMAKE_CURRENT_SOURCE_DIR}/python/zero_copy_ipc"
+        LIBRARY_OUTPUT_DIRECTORY_DEBUG "${CMAKE_CURRENT_SOURCE_DIR}/python/zero_copy_ipc"
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/python/zero_copy_ipc"
+        RUNTIME_OUTPUT_DIRECTORY_RELEASE "${CMAKE_CURRENT_SOURCE_DIR}/python/zero_copy_ipc"
+        RUNTIME_OUTPUT_DIRECTORY_DEBUG "${CMAKE_CURRENT_SOURCE_DIR}/python/zero_copy_ipc"
     )
+    install(TARGETS _core LIBRARY DESTINATION zero_copy_ipc)
 endif()
 
 # Tests
